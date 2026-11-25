@@ -1,0 +1,13 @@
+# Exclusiones del contexto de construcción del backend.
+node_modules
+dist
+data
+coverage
+.env
+.env.*
+!.env.example
+*.log
+tests
+vitest.config.ts
+eslint.config.js
+.DS_Store
