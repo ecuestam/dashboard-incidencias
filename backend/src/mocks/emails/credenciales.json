@@ -1,0 +1,296 @@
+{
+  "descripcion": "Corpus de correos simulados de una plataforma de ticketing. Cada entrada representa una notificación enviada por la plataforma a la bandeja de la cuenta corporativa. Los mensajes de un mismo ticket comparten identificador y aparecen en orden cronológico, de forma que el último mensaje refleja el estado actual de la incidencia.",
+  "credenciales": [
+    {
+      "remitente_email": "cliente@empresa.com",
+      "remitente_nombre": "Cliente Externo",
+      "asunto": "[INC-1042] Error en pasarela de pago",
+      "cuerpo": "Hola equipo de soporte,\n\nDetectamos que al intentar finalizar el checkout con tarjetas VISA, la pasarela devuelve un error 500.\nAfecta a varios usuarios en la web. Por favor, revisadlo con prioridad.\n\nUn saludo,\nEquipo de ventas",
+      "fecha": "2026-10-18T12:30:00+02:00",
+      "proyecto": "Proyecto Alfa"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "Re: [INC-1042] Error en pasarela de pago",
+      "cuerpo": "Hola,\n\nHemos comprobado el entorno de preproduccion y el fallo se reproduce de forma intermitente. Adjunto el identificador de correlacion de la operacion.\n\nGracias",
+      "fecha": "2026-10-18T13:05:00+02:00",
+      "proyecto": "Proyecto Alfa"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "Re: [INC-1042] Error en pasarela de pago",
+      "cuerpo": "Hola,\n\nAdjunto el volcado de los logs del servidor de pagos del dia 18/10 entre las 12:00 y las 12:30, donde se concentran los errores 500.\n\nSaludos",
+      "fecha": "2026-10-18T15:40:00+02:00",
+      "proyecto": "Proyecto Alfa"
+    },
+    {
+      "remitente_email": "ventas@empresa.com",
+      "remitente_nombre": "Equipo de Ventas",
+      "asunto": "[REQ-1041] Actualización de catálogo de productos",
+      "cuerpo": "Buenas tardes,\n\nAdjuntamos el CSV con las 50 nuevas referencias del catálogo para la campaña del próximo trimestre.\nNecesitamos que queden publicadas antes del viernes. ¡Gracias!",
+      "fecha": "2026-10-16T10:15:00+02:00",
+      "etiquetas": [
+        "Proyecto Alfa"
+      ],
+      "asignado_email": "carlos@empresa.com"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "Re: [REQ-1041] Actualización de catálogo de productos",
+      "cuerpo": "Hola,\n\nHemos recibido el fichero y estamos en proceso de validación de imágenes e importación masiva en la BBDD.\nOs informaremos en cuanto la carga finalice en el entorno de preproducción.\n\nSoporte Técnico",
+      "fecha": "2026-10-16T12:30:00+02:00",
+      "etiquetas": [
+        "Proyecto Alfa"
+      ],
+      "asignado_email": "carlos@empresa.com"
+    },
+    {
+      "remitente_email": "cliente@empresa.com",
+      "remitente_nombre": "Cliente Externo",
+      "asunto": "[INC-1047] Timeout en la pasarela al pagar con tarjeta",
+      "cuerpo": "Buenos días,\n\nDesde esta mañana el proceso de pago se queda cargando y acaba en timeout. Adjunto capturas del navegador. Quedamos a la espera de indicaciones.\n\nSaludos",
+      "fecha": "2026-10-19T09:20:00+02:00",
+      "proyecto": "Proyecto Alfa"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "[REQ-1049] Nuevo campo para cupones de descuento",
+      "cuerpo": "Hola,\n\nSolicitamos añadir un campo de cupón de descuento en el checkout, con validación en servidor.\n\nGracias",
+      "fecha": "2026-10-05T11:00:00+02:00",
+      "proyecto": "Proyecto Alfa",
+      "asignado_email": "carlos@empresa.com"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "Re: [REQ-1049] Nuevo campo para cupones de descuento",
+      "cuerpo": "Hola,\n\nLa mejora ha sido corregida y desplegada en producción. Se ha creado la pantalla de configuración de cupones.\n\nUn cordial saludo,\nSoporte Técnico",
+      "fecha": "2026-10-11T17:45:00+02:00",
+      "proyecto": "Proyecto Alfa",
+      "asignado_email": "carlos@empresa.com"
+    },
+    {
+      "remitente_email": "mobile-dev@empresa.com",
+      "remitente_nombre": "Equipo Móvil",
+      "asunto": "[INC-2099] Fallo en notificaciones push en iOS",
+      "cuerpo": "Estimados,\n\nLos usuarios de iOS han dejado de recibir notificaciones tras la última actualización.\nParece un problema con la renovación del certificado APNS en el servidor de envíos.\n\nSaludos",
+      "fecha": "2026-10-17T09:00:00+02:00",
+      "proyecto": "Proyecto Beta",
+      "asignado_email": "laura@empresa.com"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "Re: [INC-2099] Fallo en notificaciones push en iOS",
+      "cuerpo": "Hola,\n\nSe ha subido el nuevo certificado renovado a Apple Developer y restablecido el servicio de notificaciones.\nTras comprobar las pruebas de envío exitosas, procedemos al cierre definitivo de la incidencia.\n\nSoporte Técnico",
+      "fecha": "2026-10-17T16:45:00+02:00",
+      "proyecto": "Proyecto Beta",
+      "asignado_email": "laura@empresa.com"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "[INC-2101] Notificaciones push duplicadas en Android",
+      "cuerpo": "Hola,\n\nEn dispositivos Android con la aplicación 4.2.1, cada notificación llega dos veces.\nEstamos investigando si el servicio de registro se duplica al reconectar.\n\nGracias",
+      "fecha": "2026-10-20T08:30:00+02:00",
+      "proyecto": "Proyecto Beta",
+      "asignado_email": "laura@empresa.com"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "Re: [INC-2101] Notificaciones push duplicadas en Android",
+      "cuerpo": "Hola,\n\nEstamos trabajando en la deduplicación del token de registro. De momento seguimos en curso de pruebas internas.\n\nUn saludo",
+      "fecha": "2026-10-20T11:10:00+02:00",
+      "proyecto": "Proyecto Beta",
+      "asignado_email": "laura@empresa.com"
+    },
+    {
+      "remitente_email": "producto@empresa.com",
+      "remitente_nombre": "Producto",
+      "asunto": "[REQ-2105] Solicitud de badge en la app",
+      "cuerpo": "Hola,\n\nPedimos poder mostrar un badge con el número de avisos sin leer en el icono de la aplicación.\n\nGracias",
+      "fecha": "2026-10-21T14:00:00+02:00",
+      "proyecto": "Proyecto Beta"
+    },
+    {
+      "remitente_email": "cliente@empresa.com",
+      "remitente_nombre": "Cliente Externo",
+      "asunto": "[INC-3150] El portal no carga los datos del cliente",
+      "cuerpo": "Buenos días,\n\nAl entrar en el portal de clientes, el bloque de datos del cliente aparece vacío.\n\nSaludos",
+      "fecha": "2026-10-19T10:00:00+02:00",
+      "proyecto": "Proyecto Gamma"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "Re: [INC-3150] El portal no carga los datos del cliente",
+      "cuerpo": "Hola,\n\nEstamos trabajando en una consulta que devolvía una promesa sin resolver. Adjuntamos el caso de prueba para reproducirlo.\n\nSoporte Técnico",
+      "fecha": "2026-10-19T13:25:00+02:00",
+      "proyecto": "Proyecto Gamma"
+    },
+    {
+      "remitente_email": "ventas@empresa.com",
+      "remitente_nombre": "Equipo de Ventas",
+      "asunto": "[REQ-3152] Añadir descarga de facturas en PDF",
+      "cuerpo": "Hola,\n\nSolicitamos que los usuarios puedan descargar sus facturas en formato PDF desde el portal.\n\nGracias",
+      "fecha": "2026-10-08T09:30:00+02:00",
+      "etiquetas": [
+        "Proyecto Gamma"
+      ],
+      "asignado_email": "maria@empresa.com"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "Re: [REQ-3152] Añadir descarga de facturas en PDF",
+      "cuerpo": "Hola,\n\nLa descarga de facturas en PDF ha sido solucionada y ya está disponible para todos los usuarios.\n\nSaludos",
+      "fecha": "2026-10-14T18:00:00+02:00",
+      "etiquetas": [
+        "Proyecto Gamma"
+      ],
+      "asignado_email": "maria@empresa.com"
+    },
+    {
+      "remitente_email": "cliente@empresa.com",
+      "remitente_nombre": "Cliente Externo",
+      "asunto": "[INC-3155] Error 500 en el buscador de contratos",
+      "cuerpo": "Hola,\n\nEl buscador de contratos devuelve un error 500 cuando se filtra por más de dos fechas.\n\nGracias",
+      "fecha": "2026-10-02T16:20:00+02:00",
+      "proyecto": "Proyecto Gamma"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "Re: [INC-3155] Error 500 en el buscador de contratos",
+      "cuerpo": "Hola,\n\nSe ha corregido la construcción de la consulta y la incidencia queda cerrada.\n\nSoporte Técnico",
+      "fecha": "2026-10-06T12:00:00+02:00",
+      "proyecto": "Proyecto Gamma"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "[INC-3012] Error de sincronización con BBDD en proceso nocturno",
+      "cuerpo": "Hola,\n\nEl proceso nocturno de sincronización con la BBDD ha fallado en la última ejecución y ha dejado registros incompletos.\n\nSaludos",
+      "fecha": "2026-10-18T07:00:00+02:00",
+      "proyecto": "Proyecto Delta",
+      "asignado_email": "maria@empresa.com"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "Re: [INC-3012] Error de sincronización con BBDD en proceso nocturno",
+      "cuerpo": "Hola,\n\nEstamos investigando la causa. El job se queda en curso y no libera el bloqueo de la tabla de control.\n\nSoporte Técnico",
+      "fecha": "2026-10-18T09:45:00+02:00",
+      "proyecto": "Proyecto Delta",
+      "asignado_email": "maria@empresa.com"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "[INC-3014] El proceso nocturno se queda bloqueado",
+      "cuerpo": "Hola,\n\nEl job de sincronización permanece bloqueado desde la madrugada del 15/10.\n\nGracias",
+      "fecha": "2026-10-15T08:00:00+02:00",
+      "proyecto": "Proyecto Delta"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "Re: [INC-3014] El proceso nocturno se queda bloqueado",
+      "cuerpo": "Hola,\n\nEl bloqueo ha sido solucionado añadiendo un timeout al acquire del semáforo. Se cierra la incidencia.\n\nSoporte Técnico",
+      "fecha": "2026-10-17T10:30:00+02:00",
+      "proyecto": "Proyecto Delta"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "[REQ-3016] Registrar las ejecuciones del job en una tabla de auditoría",
+      "cuerpo": "Hola,\n\nProponemos registrar cada ejecución del proceso nocturno en una tabla de auditoría con su duración y resultado.\n\nUn saludo",
+      "fecha": "2026-10-22T09:00:00+02:00",
+      "proyecto": "Proyecto Delta"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "[REQ-4005] Solicitud de baja y borrado de usuario gestor",
+      "cuerpo": "Hola,\n\nSolicitamos la baja y el borrado del usuario gestor de la cuenta corporativa, conforme a la política de protección de datos.\n\nGracias",
+      "fecha": "2026-10-09T11:15:00+02:00",
+      "etiquetas": [
+        "Proyecto Epsilon"
+      ],
+      "asignado_email": "victor@empresa.com"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "Re: [REQ-4005] Solicitud de baja y borrado de usuario gestor",
+      "cuerpo": "Hola,\n\nEl usuario ha sido dado de baja y sus datos se han borrado. La solicitud queda cerrada.\n\nSoporte Técnico",
+      "fecha": "2026-10-10T15:40:00+02:00",
+      "etiquetas": [
+        "Proyecto Epsilon"
+      ],
+      "asignado_email": "victor@empresa.com"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "[INC-4007] Un usuario ve los tickets de otro proyecto",
+      "cuerpo": "Hola,\n\nUn gestor del Proyecto Delta visualiza tickets del Proyecto Epsilon. Estamos investigando el filtrado por proyecto en la consulta de listados.\n\nGracias",
+      "fecha": "2026-10-12T10:00:00+02:00",
+      "proyecto": "Proyecto Epsilon",
+      "asignado_email": "victor@empresa.com"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "Re: [INC-4007] Un usuario ve los tickets de otro proyecto",
+      "cuerpo": "Hola,\n\nEl fallo de permisos ha sido corregido y verificado con las tres cuentas de prueba. Se cierra el ticket.\n\nSoporte Técnico",
+      "fecha": "2026-10-13T13:30:00+02:00",
+      "proyecto": "Proyecto Epsilon",
+      "asignado_email": "victor@empresa.com"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "[REQ-4010] Nuevo permiso de solo lectura",
+      "cuerpo": "Hola,\n\nSolicitamos añadir un rol de solo lectura para los perfiles de auditoría. El diseño queda pendiente de validación con el responsable de seguridad.\n\nGracias",
+      "fecha": "2026-10-23T11:00:00+02:00",
+      "proyecto": "Proyecto Epsilon"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "[INC-4012] La sesión del usuario no expira",
+      "cuerpo": "Hola,\n\nUn usuario mantiene la sesión abierta indefinidamente aunque el tiempo de expiración configurado es de una hora.\n\nSaludos",
+      "fecha": "2026-10-24T08:45:00+02:00",
+      "proyecto": "Proyecto Epsilon"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "Re: [INC-4012] La sesión del usuario no expira",
+      "cuerpo": "Hola,\n\nEstamos trabajando en la renovación del token de sesión. De momento la incidencia sigue en proceso.\n\nSoporte Técnico",
+      "fecha": "2026-10-24T10:10:00+02:00",
+      "proyecto": "Proyecto Epsilon"
+    },
+    {
+      "remitente_email": "soporte@desconocido.com",
+      "remitente_nombre": "Soporte Externo",
+      "asunto": "Incidencia en un entorno que no conocemos",
+      "cuerpo": "Buenos días,\n\nSe ha producido un fallo en el entorno de pruebas y necesitamos que lo reviséis.\n\nGracias",
+      "fecha": "2026-10-24T12:00:00+02:00"
+    },
+    {
+      "remitente_email": "soporte@plataforma.com",
+      "remitente_nombre": "Soporte Técnico",
+      "asunto": "Aviso general de mantenimiento",
+      "cuerpo": "Buenos días,\n\nInformamos de una ventana de mantenimiento programada este domingo por la noche.\n\nUn saludo",
+      "fecha": "2026-10-24T12:05:00+02:00",
+      "proyecto": "Proyecto Alfa"
+    }
+  ]
+}
