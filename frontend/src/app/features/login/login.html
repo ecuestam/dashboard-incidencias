@@ -1,0 +1,91 @@
+<div class="login">
+    <div class="login__tarjeta">
+      <div class="login__icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5v-13Z" />
+          <path d="M4 8h16M9 12h6" stroke-linecap="round" />
+        </svg>
+      </div>
+  
+      <h1 class="login__titulo">Gestión de Incidencias</h1>
+      <p class="login__subtitulo">Introduce tus credenciales para acceder</p>
+  
+      @if (error) {
+        <div class="alerta login__alerta" role="alert">
+          <span class="alerta__icono" aria-hidden="true">⚠</span>
+          <span><strong>Credenciales no válidas.</strong><br />Revisa el correo o la contraseña.</span>
+        </div>
+      }
+  
+      <form class="login__formulario" (ngSubmit)="entrar()" novalidate>
+        <div class="campo">
+          <label class="campo__etiqueta" for="correo">Correo electrónico</label>
+          <input
+            id="correo"
+            name="correo"
+            type="email"
+            class="campo__control"
+            [class.campo__control--error]="error"
+            placeholder="usuario@empresa.com"
+            autocomplete="username"
+            [(ngModel)]="correo"
+          />
+        </div>
+  
+        <div class="campo">
+          <label class="campo__etiqueta" for="password">Contraseña</label>
+          <div class="login__password">
+            <input
+              id="password"
+              name="password"
+              [type]="mostrarPassword() ? 'text' : 'password'"
+              class="campo__control login__password-control"
+              [class.campo__control--error]="error"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              [(ngModel)]="password"
+            />
+            <button
+              type="button"
+              class="login__ojo"
+              [attr.aria-label]="mostrarPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+              (click)="alternarVisibilidad()"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                @if (mostrarPassword()) {
+                  <path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.4 5.3A9.7 9.7 0 0 1 12 5c5 0 9 4.5 9 7a11 11 0 0 1-2.2 3.2M6.2 6.6C3.9 8.2 3 10.4 3 12c0 2.5 4 7 9 7 1.4 0 2.7-.3 3.8-.8" />
+                } @else {
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                }
+              </svg>
+            </button>
+          </div>
+        </div>
+  
+        <a class="login__enlace" href="mailto:soporte@empresa.com?subject=Recuperar%20contrase%C3%B1a">
+          ¿Has olvidado tu contraseña?
+        </a>
+  
+        <button
+          type="submit"
+          class="btn btn--primario btn--bloque login__boton"
+          [disabled]="attempting() || !correo.trim() || !password"
+        >
+          {{ attempting() ? 'Comprobando…' : 'Iniciar sesión' }}
+        </button>
+      </form>
+  
+      <p class="login__pie">Acceso restringido a personal autorizado</p>
+    </div>
+  
+    <button
+      type="button"
+      class="login__tema"
+      [attr.aria-label]="tema.esOscuro() ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'"
+      (click)="tema.alternar()"
+    >
+      {{ tema.esOscuro() ? '☀' : '☾' }}
+    </button>
+  </div>
+  
