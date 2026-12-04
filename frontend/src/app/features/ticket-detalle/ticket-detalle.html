@@ -1,0 +1,170 @@
+<div class="contenedor">
+    <!-- ── Barra superior (Figuras 11-13) ─────────────────────────────── -->
+    <div class="detalle__barra">
+      <button type="button" class="btn btn--neutro" (click)="volver()">← Volver al Inicio</button>
+      <div class="detalle__barra-acciones">
+        <button
+          type="button"
+          class="cabecera__icono"
+          [attr.aria-label]="tema.esOscuro() ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'"
+          (click)="tema.alternar()"
+        >
+          {{ tema.esOscuro() ? '☀' : '☾' }}
+        </button>
+        <button type="button" class="btn btn--primario" (click)="auth.logout()">Cerrar sesión</button>
+      </div>
+    </div>
+  
+    @if (cargando()) {
+      <div class="cargando">Cargando ticket…</div>
+    } @else if (error() && !ticket()) {
+      <div class="alerta" role="alert">
+        <span class="alerta__icono" aria-hidden="true">⚠</span>
+        <span>{{ error() }}</span>
+      </div>
+    } @else if (ticket(); as actual) {
+      @if (error()) {
+        <div class="alerta" role="alert">
+          <span class="alerta__icono" aria-hidden="true">⚠</span>
+          <span>{{ error() }}</span>
+        </div>
+      }
+  
+      <!-- ── Cabecera con los metadatos (H-28) ────────────────────────── -->
+      <article class="cabecera-ticket tarjeta">
+        <div class="cabecera-ticket__fila">
+          <div class="cabecera-ticket__titulo">
+            <span class="punto-estado" [class]="claseEstado()" aria-hidden="true"></span>
+            <h1>{{ actual.identificador_ticket }}: {{ actual.asunto }}</h1>
+          </div>
+          <div class="cabecera-ticket__acciones">
+            @if (!actual.usuario_id) {
+              <button
+                type="button"
+                class="btn btn--secundario btn--pequeno"
+                [disabled]="asignando()"
+                (click)="asignarAMi()"
+              >
+                {{ asignando() ? 'Asignando…' : 'Asignar a mí' }}
+              </button>
+            }
+            <button type="button" class="btn btn--neutro btn--pequeno" (click)="copiarId()">
+              {{ copiado() ? '✓ Copiado' : 'Copiar ID' }}
+            </button>
+          </div>
+        </div>
+  
+        <dl class="metadatos">
+          <div class="metadato">
+            <dt>Proyecto:</dt>
+            <dd>{{ actual.proyecto_nombre }}</dd>
+          </div>
+  
+          <div class="metadato">
+            <dt>Tipo de ticket:</dt>
+            <dd>{{ tipoLegible() }}</dd>
+          </div>
+  
+          <div class="metadato">
+            <dt>Estado actual:</dt>
+            <dd>
+              <span class="insignia" [class]="claseInsignia()">{{ actual.estado_nombre }}</span>
+            </dd>
+          </div>
+  
+          <div class="metadato">
+            <dt>Asignado a:</dt>
+            <dd>
+              @if (esAdmin()) {
+                <app-selector
+                  etiqueta="Asignado a"
+                  vacio="Sin asignar"
+                  [opciones]="opcionesUsuarios()"
+                  [valor]="actual.usuario_id"
+                  [activo]="actual.usuario_id !== null"
+                  (seleccion)="asignar($event)"
+                />
+              } @else if (actual.usuario_nombre) {
+                {{ actual.usuario_nombre }}
+              } @else {
+                Sin asignar
+              }
+            </dd>
+          </div>
+  
+          <div class="metadato">
+            <dt>Remitente:</dt>
+            <dd>{{ actual.remitente_email ?? '—' }}</dd>
+          </div>
+  
+          <div class="metadato">
+            <dt>Última actualización:</dt>
+            <dd>{{ actual.fecha_actualizacion | tiempoRelativo }}</dd>
+          </div>
+        </dl>
+      </article>
+  
+      <!-- ── Historial de mensajes (H-27) ─────────────────────────────── -->
+      <div class="detalle__seccion-cabecera">
+        <h2 class="detalle__seccion">Historial de mensajes</h2>
+        <button
+          type="button"
+          class="btn btn--secundario btn--pequeno"
+          [disabled]="resumenPendiente()"
+          (click)="resumirConIa()"
+        >
+          {{ resumenPendiente() ? 'Resumiendo…' : '✦ Resumir con IA' }}
+        </button>
+      </div>
+  
+      @for (mensaje of mensajes(); track mensaje.id) {
+        <article class="mensaje tarjeta">
+          <header class="mensaje__cabecera">
+            <span class="avatar" aria-hidden="true">{{ iniciales(mensaje.remitente_email) }}</span>
+            <div class="mensaje__identidad">
+              <strong class="mensaje__remitente">
+                {{ mensaje.remitente_nombre ?? mensaje.remitente_email }}
+              </strong>
+              <span class="mensaje__meta">
+                {{ mensaje.fecha_recepcion | fechaCorta }} | Asunto: {{ mensaje.asunto }}
+              </span>
+            </div>
+            @if (mensaje.es_nuevo === 1) {
+              <span class="etiqueta-nuevo">Nuevo mensaje</span>
+            }
+          </header>
+  
+          @if (mensaje.resumen_ia) {
+            <div class="mensaje__ia">
+              <p class="mensaje__ia-etiqueta">✦ Resumen generado por IA</p>
+              <p class="mensaje__ia-texto">{{ mensaje.resumen_ia }}</p>
+            </div>
+          }
+  
+          <div class="mensaje__cuerpo">{{ mensaje.cuerpo }}</div>
+        </article>
+      }
+  
+      <!-- ── Añadir actualización al historial ────────────────────────── -->
+      <div class="detalle__respuesta">
+        <label class="sr-only" for="respuesta">Escribe una respuesta o actualización</label>
+        <input
+          id="respuesta"
+          type="text"
+          class="detalle__respuesta-campo"
+          placeholder="Escribe una respuesta o actualización para añadir al historial de este ticket ..."
+          [(ngModel)]="nuevoMensaje"
+          (keyup.enter)="enviar()"
+        />
+        <button
+          type="button"
+          class="btn btn--primario"
+          [disabled]="!nuevoMensaje.trim() || enviando()"
+          (click)="enviar()"
+        >
+          {{ enviando() ? 'Enviando…' : 'Añadir al historial' }}
+        </button>
+      </div>
+    }
+  </div>
+  
