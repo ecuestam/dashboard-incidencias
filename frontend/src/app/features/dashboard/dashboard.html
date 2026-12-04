@@ -1,0 +1,288 @@
+<div class="contenedor">
+    <!-- ── Cabecera (Figuras 7 y 8) ───────────────────────────────────── -->
+    <header class="cabecera">
+      <div class="cabecera__marca">
+        <h1 class="cabecera__titulo">Gestión de incidencias</h1>
+        <span
+          class="cabecera__rol"
+          [class.cabecera__rol--admin]="esAdmin()"
+          [class.cabecera__rol--gestor]="!esAdmin()"
+        >
+          {{ etiquetaRol() }}
+        </span>
+      </div>
+  
+      <div class="cabecera__acciones">
+        <button
+          type="button"
+          class="cabecera__icono"
+          aria-label="Ayuda y leyenda de colores"
+          (click)="mostrarAyuda.set(true)"
+        >
+          ?
+        </button>
+  
+        <button
+          type="button"
+          class="cabecera__icono"
+          [attr.aria-label]="tema.esOscuro() ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'"
+          (click)="tema.alternar()"
+        >
+          {{ tema.esOscuro() ? '☀' : '☾' }}
+        </button>
+  
+        @if (esAdmin()) {
+          <a class="btn btn--secundario" routerLink="/usuarios">Gestión de Usuarios</a>
+        }
+  
+        <button type="button" class="btn btn--primario" (click)="cerrarSesion()">Cerrar sesión</button>
+      </div>
+    </header>
+  
+    <!-- ── Métricas (H-13) ────────────────────────────────────────────── -->
+    <section class="metricas" aria-label="Resumen del estado de las incidencias">
+      <article class="metrica tarjeta">
+        <p class="metrica__etiqueta">Tickets abiertos</p>
+        <p class="metrica__valor metrica__valor--exito">
+          {{ estadisticas()?.por_grupo?.['ABIERTO'] ?? 0 }}
+        </p>
+      </article>
+  
+      <article class="metrica tarjeta">
+        <p class="metrica__etiqueta">Tickets en proceso</p>
+        <p class="metrica__valor metrica__valor--aviso">
+          {{ estadisticas()?.por_grupo?.['EN_PROCESO'] ?? 0 }}
+        </p>
+      </article>
+  
+      <article class="metrica tarjeta">
+        <p class="metrica__etiqueta">Tickets resueltos/cerrados</p>
+        <p class="metrica__valor metrica__valor--peligro">
+          {{ estadisticas()?.por_grupo?.['CERRADO'] ?? 0 }}
+        </p>
+      </article>
+  
+      @if (esAdmin()) {
+        <article class="metrica tarjeta metrica--errores">
+          <p class="metrica__etiqueta">⚠ Correos erróneos</p>
+          <p class="metrica__valor metrica__valor--peligro">
+            {{ estadisticas()?.mensajes_erroneos ?? 0 }}
+          </p>
+          <a class="metrica__enlace" routerLink="/erroneos">Revisar</a>
+        </article>
+      }
+    </section>
+  
+    <!-- ── Barra de filtros multicriterio (H-19 … H-24) ──────────────── -->
+    <section class="filtros tarjeta" aria-label="Filtros del cuadro de mando">
+      <input
+        type="search"
+        class="filtros__buscador"
+        placeholder="Buscar por asunto o ID ..."
+        aria-label="Buscar por asunto o identificador de ticket"
+        [ngModel]="textoBusqueda()"
+        (ngModelChange)="onTexto($event)"
+      />
+  
+      <app-selector
+        etiqueta="Proyecto"
+        [opciones]="opcionesProyecto()"
+        [valor]="filtros().proyectoId"
+        [activo]="filtros().proyectoId !== null"
+        (seleccion)="onProyecto($event)"
+      />
+  
+      <app-selector
+        etiqueta="Estado"
+        [opciones]="opcionesEstado()"
+        [valor]="filtros().grupo"
+        [activo]="filtros().grupo !== null"
+        (seleccion)="onEstado($event)"
+      />
+  
+      <app-selector
+        etiqueta="Asignado"
+        [opciones]="opcionesAsignado()"
+        [valor]="filtros().sinAsignar ? 'sin_asignar' : filtros().asignadoId"
+        [activo]="filtros().sinAsignar || filtros().asignadoId !== null"
+        (seleccion)="onAsignado($event)"
+      />
+  
+      <div class="filtros__fechas" [class.filtros__fechas--activo]="filtros().desde || filtros().hasta">
+        <span class="filtros__fechas-etiqueta">Fechas:</span>
+        <input
+          type="date"
+          class="filtros__fecha"
+          aria-label="Filtrar desde la fecha"
+          [ngModel]="filtros().desde"
+          (ngModelChange)="onDesde($event)"
+        />
+        <span class="filtros__fechas-guion">-</span>
+        <input
+          type="date"
+          class="filtros__fecha"
+          aria-label="Filtrar hasta la fecha"
+          [ngModel]="filtros().hasta"
+          (ngModelChange)="onHasta($event)"
+        />
+      </div>
+  
+      <div class="filtros__acciones">
+        <button type="button" class="btn btn--neutro btn--pequeno" (click)="exportarCsv()">
+          Exportar CSV
+        </button>
+        <button type="button" class="btn btn--primario" (click)="actualizar()">
+          <span aria-hidden="true">⟳</span> Actualizar
+        </button>
+      </div>
+    </section>
+  
+    <!-- ── Criterios activos (H-25) ───────────────────────────────────── -->
+    @if (filtrosActivos().length > 0) {
+      <div class="chips" role="status" aria-label="Filtros aplicados">
+        <span class="chips__titulo">Filtros aplicados:</span>
+        @for (chip of filtrosActivos(); track chip.clave) {
+          <span class="chip">
+            {{ chip.etiqueta }}
+            <button type="button" class="chip__quitar" aria-label="Quitar filtro" (click)="chip.limpiar()">
+              ✕
+            </button>
+          </span>
+        }
+        <button type="button" class="chips__limpiar" (click)="limpiarFiltros()">Limpiar filtros</button>
+      </div>
+    }
+  
+    @if (errorCarga()) {
+      <div class="alerta" role="alert">
+        <span class="alerta__icono" aria-hidden="true">⚠</span>
+        <span>{{ errorCarga() }}</span>
+      </div>
+    }
+  
+    <!-- ── Listado agrupado por proyecto (RF3) ───────────────────────── -->
+    @if (cargando()) {
+      <div class="cargando">Cargando incidencias…</div>
+    } @else if (grupos().length === 0) {
+      <div class="vacio tarjeta">
+        <p class="vacio__titulo">No hay incidencias que coincidan con los criterios</p>
+        <p class="vacio__texto">Prueba a ampliar el rango de fechas o a limpiar los filtros activos.</p>
+      </div>
+    } @else {
+      @for (grupo of grupos(); track grupo.nombre) {
+        <section class="grupo">
+          <h2 class="grupo__titulo">{{ grupo.nombre }}</h2>
+  
+          @for (ticket of grupo.tickets; track ticket.id) {
+            <article class="ticket tarjeta">
+              <span
+                class="punto-estado ticket__punto"
+                [class]="claseEstado(ticket)"
+                aria-hidden="true"
+              ></span>
+  
+              <div class="ticket__cuerpo">
+                <a class="ticket__titulo" [routerLink]="['/tickets', numeroDeTicket(ticket.identificador_ticket)]">
+                  {{ ticket.identificador_ticket }}: {{ ticket.asunto }}
+                </a>
+                <p class="ticket__meta">
+                  @if (ticket.usuario_nombre) {
+                    Asignado a: {{ ticket.usuario_nombre }}
+                  } @else {
+                    Sin asignar
+                  }
+                  <span class="ticket__separador">|</span>
+                  Última actualización:
+                  {{ ticket.fecha_actualizacion | tiempoRelativo }}
+                </p>
+              </div>
+  
+              <div class="ticket__acciones">
+                @if (esAdmin()) {
+                  <a class="btn btn--secundario btn--pequeno" [routerLink]="['/tickets', numeroDeTicket(ticket.identificador_ticket)]">
+                    {{ ticket.usuario_nombre ? 'Reasignar' : '+ Asignar' }}
+                  </a>
+                }
+                @if (ticket.mensajes_nuevos > 0) {
+                  <span class="etiqueta-nuevo">Nuevo mensaje</span>
+                }
+              </div>
+            </article>
+          }
+        </section>
+      }
+  
+      <!-- ── Paginación (H-17) ───────────────────────────────────────── -->
+      @if (totalPaginas() > 1) {
+        <nav class="paginacion" aria-label="Paginación de tickets">
+          <button
+            type="button"
+            class="btn btn--neutro btn--pequeno"
+            [disabled]="pagina() <= 1"
+            (click)="irPagina(pagina() - 1)"
+          >
+            ‹ Anterior
+          </button>
+          <span class="paginacion__estado">Página {{ pagina() }} de {{ totalPaginas() }}</span>
+          <button
+            type="button"
+            class="btn btn--neutro btn--pequeno"
+            [disabled]="pagina() >= totalPaginas()"
+            (click)="irPagina(pagina() + 1)"
+          >
+            Siguiente ›
+          </button>
+        </nav>
+      }
+    }
+  </div>
+  
+  <!-- ── Modal de ayuda y leyenda (H-34) ─────────────────────────────── -->
+  @if (mostrarAyuda()) {
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-ayuda" (click)="mostrarAyuda.set(false)">
+      <div class="modal__panel tarjeta" (click)="$event.stopPropagation()">
+        <h2 class="modal__titulo" id="titulo-ayuda">Guía rápida del cuadro de mando</h2>
+  
+        <h3 class="modal__subtitulo">Códigos de color de los estados</h3>
+        <ul class="leyenda">
+          @for (estado of estados(); track estado.id) {
+            <li class="leyenda__item">
+              <span class="punto-estado" [style.background]="estado.codigo_color"></span>
+              <span>{{ estado.nombre }}</span>
+            </li>
+          }
+        </ul>
+        <p class="modal__texto">
+          El color nunca es la única señal: cada estado se acompaña de su etiqueta en el detalle del
+          ticket, de modo que la información es interpretable también con daltonismo.
+        </p>
+  
+        <h3 class="modal__subtitulo">Filtros disponibles</h3>
+        <ul class="modal__lista">
+          <li><strong>Proyecto:</strong> aísla las incidencias de un proyecto concreto.</li>
+          <li>
+            <strong>Estado:</strong> filtra por Abierto, En proceso/Pendiente o Resuelto/Cerrado.
+          </li>
+          <li><strong>Asignado:</strong> muestra las incidencias de un gestor o las que están sin asignar.</li>
+          <li><strong>Fechas:</strong> limita el resultado a un intervalo temporal.</li>
+          <li><strong>Búsqueda:</strong> localiza por asunto o por identificador de ticket.</li>
+        </ul>
+        <p class="modal__texto">
+          Todos los criterios se combinan entre sí (intersección) y se pueden retirar uno a uno desde
+          las etiquetas de «Filtros aplicados».
+        </p>
+  
+        <h3 class="modal__subtitulo">Resumen con IA</h3>
+        <p class="modal__texto">
+          El módulo de inteligencia artificial (Ollama con gemma2:2b) genera un resumen legible de cada
+          mensaje de correo cuando está disponible. Si el módulo no está en marcha, el historial se
+          muestra igualmente sin resumen.
+        </p>
+  
+        <button type="button" class="btn btn--primario modal__cerrar" (click)="mostrarAyuda.set(false)">
+          Entendido
+        </button>
+      </div>
+    </div>
+  }
+  
