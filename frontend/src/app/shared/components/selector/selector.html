@@ -1,0 +1,43 @@
+<div class="selector">
+    <button
+      type="button"
+      class="selector__disparador"
+      [class.selector__disparador--activo]="activo()"
+      [attr.aria-expanded]="abierto()"
+      aria-haspopup="listbox"
+      (click)="alternar()"
+    >
+      <span class="selector__etiqueta">{{ etiqueta() }}:</span>
+      <span class="selector__valor">{{ valorActual() }}</span>
+      <span class="selector__flecha" aria-hidden="true">▾</span>
+    </button>
+  
+    @if (abierto()) {
+      <div class="selector__menu" role="listbox" [attr.aria-label]="etiqueta()">
+        @for (opcion of opciones(); track opcion.valor) {
+          <button
+            type="button"
+            class="selector__opcion"
+            role="option"
+            [attr.aria-selected]="opcion.valor === valor()"
+            [class.selector__opcion--seleccionada]="opcion.valor === valor()"
+            (click)="elegir(opcion)"
+          >
+            @if (opcion.color) {
+              <span class="punto-estado" [style.background]="opcion.color" aria-hidden="true"></span>
+            }
+            <span class="selector__opcion-texto">
+              <span>{{ opcion.etiqueta }}</span>
+              @if (opcion.descripcion) {
+                <small class="selector__opcion-descripcion">{{ opcion.descripcion }}</small>
+              }
+            </span>
+            @if (opcion.valor === valor()) {
+              <span class="selector__check" aria-hidden="true">✓</span>
+            }
+          </button>
+        }
+      </div>
+    }
+  </div>
+  

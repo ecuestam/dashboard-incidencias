@@ -1,0 +1,463 @@
+/* ==========================================================================
+   Cuadro de mando — Figuras 7 a 10 del plan de trabajo
+   ========================================================================== */
+
+/* --- Cabecera ------------------------------------------------------------ */
+.cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  
+  .cabecera__marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  
+  .cabecera__titulo {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  
+  .cabecera__rol {
+    padding: 5px 12px;
+    border-radius: var(--radio-full);
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  
+  .cabecera__rol--admin {
+    background: var(--color-rol-admin);
+  }
+  
+  .cabecera__rol--gestor {
+    background: var(--color-rol-gestor);
+  }
+  
+  .cabecera__acciones {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  
+  .cabecera__icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--color-borde-fuerte);
+    border-radius: var(--radio-sm);
+    background: var(--color-superficie);
+    color: var(--color-texto-suave);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  
+  .cabecera__icono:hover {
+    color: var(--color-primario-fuerte);
+    border-color: var(--color-primario);
+  }
+  
+  /* --- Métricas ------------------------------------------------------------ */
+  .metricas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  
+  .metrica {
+    padding: 18px 20px;
+  }
+  
+  .metrica__etiqueta {
+    font-size: 13px;
+    color: var(--color-texto-suave);
+  }
+  
+  .metrica__valor {
+    margin-top: 6px;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  
+  .metrica__valor--exito {
+    color: var(--color-exito);
+  }
+  
+  .metrica__valor--aviso {
+    color: var(--color-aviso);
+  }
+  
+  .metrica__valor--peligro {
+    color: var(--color-peligro);
+  }
+  
+  .metrica--errores {
+    border-color: var(--color-peligro);
+  }
+  
+  .metrica__enlace {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-primario-fuerte);
+    text-decoration: none;
+  }
+  
+  .metrica__enlace:hover {
+    text-decoration: underline;
+  }
+  
+  /* --- Barra de filtros ---------------------------------------------------- */
+  .filtros {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  
+  .filtros__buscador {
+    flex: 1 1 220px;
+    min-width: 180px;
+    padding: 9px 12px;
+    border: 1px solid var(--color-input-borde);
+    border-radius: var(--radio-sm);
+    background: var(--color-superficie);
+    color: var(--color-texto);
+    font: inherit;
+    font-size: 13px;
+  }
+  
+  .filtros__buscador::placeholder {
+    color: var(--color-texto-tenue);
+  }
+  
+  .filtros__buscador:focus {
+    outline: none;
+    border-color: var(--color-input-borde-activo);
+    box-shadow: 0 0 0 3px var(--color-input-foco);
+  }
+  
+  .filtros__fechas {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 1px solid var(--color-input-borde);
+    border-radius: var(--radio-sm);
+    background: var(--color-superficie);
+    font-size: 13px;
+    color: var(--color-texto-suave);
+  }
+  
+  .filtros__fechas--activo {
+    background: var(--color-violeta-suave);
+    border-color: var(--color-violeta);
+    color: var(--color-violeta);
+  }
+  
+  .filtros__fechas-etiqueta {
+    color: inherit;
+  }
+  
+  .filtros__fecha {
+    border: 0;
+    background: transparent;
+    color: var(--color-texto);
+    font: inherit;
+    font-size: 13px;
+    color-scheme: light;
+  }
+  
+  :root[data-tema='oscuro'] .filtros__fecha {
+    color-scheme: dark;
+  }
+  
+  .filtros__fechas-guion {
+    color: var(--color-texto-tenue);
+  }
+  
+  .filtros__acciones {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+  
+  /* --- Criterios activos ---------------------------------------------------- */
+  .chips {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+  
+  .chips__titulo {
+    color: var(--color-texto-suave);
+  }
+  
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px 4px 10px;
+    border: 1px solid var(--color-violeta);
+    border-radius: var(--radio-full);
+    background: var(--color-violeta-suave);
+    color: var(--color-violeta);
+    font-weight: 600;
+  }
+  
+  .chip__quitar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border: 0;
+    border-radius: var(--radio-full);
+    background: transparent;
+    color: inherit;
+    font-size: 11px;
+    line-height: 1;
+  }
+  
+  .chip__quitar:hover {
+    background: rgba(0, 0, 0, 0.08);
+  }
+  
+  .chips__limpiar {
+    border: 0;
+    background: transparent;
+    color: var(--color-primario-fuerte);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  
+  /* --- Agrupación por proyecto --------------------------------------------- */
+  .grupo {
+    margin-bottom: 22px;
+  }
+  
+  .grupo__titulo {
+    margin: 0 0 10px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--color-texto);
+  }
+  
+  /* --- Tarjeta de ticket ---------------------------------------------------- */
+  .ticket {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    transition:
+      border-color var(--transicion),
+      box-shadow var(--transicion);
+  }
+  
+  .ticket:hover {
+    border-color: var(--color-borde-fuerte);
+    box-shadow: var(--sombra-md);
+  }
+  
+  .ticket__punto {
+    width: 14px;
+    height: 14px;
+  }
+  
+  .ticket__cuerpo {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .ticket__titulo {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-texto);
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .ticket__titulo:hover {
+    color: var(--color-primario-fuerte);
+  }
+  
+  .ticket__meta {
+    margin-top: 3px;
+    font-size: 12.5px;
+    color: var(--color-texto-suave);
+  }
+  
+  .ticket__separador {
+    margin: 0 6px;
+    color: var(--color-texto-tenue);
+  }
+  
+  .ticket__acciones {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+  }
+  
+  /* --- Estado vacío --------------------------------------------------------- */
+  .vacio {
+    padding: 40px 24px;
+    text-align: center;
+  }
+  
+  .vacio__titulo {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  
+  .vacio__texto {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--color-texto-suave);
+  }
+  
+  /* --- Paginación ----------------------------------------------------------- */
+  .paginacion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 18px;
+  }
+  
+  .paginacion__estado {
+    font-size: 13px;
+    color: var(--color-texto-suave);
+  }
+  
+  /* --- Modal ---------------------------------------------------------------- */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 19, 25, 0.55);
+    overflow-y: auto;
+  }
+  
+  .modal__panel {
+    width: 100%;
+    max-width: 560px;
+    padding: 26px 28px;
+    box-shadow: var(--sombra-lg);
+  }
+  
+  .modal__titulo {
+    font-size: 19px;
+    margin-bottom: 14px;
+  }
+  
+  .modal__subtitulo {
+    margin-top: 18px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-texto);
+  }
+  
+  .modal__texto,
+  .modal__lista {
+    margin-top: 6px;
+    font-size: 13.5px;
+    color: var(--color-texto-suave);
+    line-height: 1.6;
+  }
+  
+  .modal__lista {
+    padding-left: 18px;
+  }
+  
+  .modal__cerrar {
+    margin-top: 22px;
+  }
+  
+  .leyenda {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    padding: 0;
+    list-style: none;
+  }
+  
+  .leyenda__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  
+  /* --- Responsive (RNF4) ---------------------------------------------------- */
+  @media (max-width: 860px) {
+    .contenedor {
+      padding: 18px 14px 44px;
+    }
+  
+    .cabecera {
+      align-items: flex-start;
+    }
+  
+    .filtros__acciones {
+      width: 100%;
+      margin-left: 0;
+    }
+  
+    .filtros__acciones .btn {
+      flex: 1;
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .ticket {
+      flex-wrap: wrap;
+    }
+  
+    .ticket__cuerpo {
+      flex: 1 1 100%;
+      order: 2;
+    }
+  
+    .ticket__acciones {
+      order: 3;
+      width: 100%;
+      justify-content: flex-end;
+    }
+  
+    .metricas {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+  }
+  

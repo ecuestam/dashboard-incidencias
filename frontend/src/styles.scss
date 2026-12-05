@@ -1,1 +1,446 @@
-/* You can add global styles to this file, and also import other style files */
+/* ==========================================================================
+   Sistema de diseño — Cuadro de mando de incidencias (TFG)
+
+   Los valores (colores, radios, sombras y espaciados) reproducen los
+   prototipos del apartado 9.1 del plan de trabajo (Figuras 5 a 13) y se
+   exponen como variables CSS para que el tema claro/oscuro (H-33) se
+   implemente sobre un único conjunto de reglas.
+
+   Paleta de estados (H-12): verde = Abierto, ámbar = En proceso / Pendiente,
+   rojo = Resuelto / Cerrado. Cada estado lleva además un punto de color y
+   un icono textual, de modo que la información no dependa sólo del color
+   (accesibilidad y daltonismo, apartado 1.3.3 del plan).
+   ========================================================================== */
+
+   :root {
+    /* --- Superficies y texto ------------------------------------------- */
+    --color-fondo: #f1f3f6;
+    --color-superficie: #ffffff;
+    --color-superficie-alterna: #f8f9fb;
+    --color-borde: #e3e6ec;
+    --color-borde-fuerte: #d3d8e0;
+    --color-texto: #111827;
+    --color-texto-suave: #6b7280;
+    --color-texto-tenue: #9aa1ac;
+  
+    /* --- Marca ---------------------------------------------------------- */
+    --color-primario: #3b82f6;
+    --color-primario-fuerte: #2563eb;
+    --color-primario-suave: #eff6ff;
+    --color-primario-contraste: #ffffff;
+  
+    /* --- Semánticos ------------------------------------------------------ */
+    --color-exito: #22c55e;
+    --color-exito-oscuro: #16a34a;
+    --color-exito-suave: #dcfce7;
+    --color-aviso: #f59e0b;
+    --color-aviso-oscuro: #d97706;
+    --color-aviso-suave: #fef3c7;
+    --color-peligro: #ef4444;
+    --color-peligro-oscuro: #dc2626;
+    --color-peligro-suave: #fee2e2;
+    --color-violeta: #a855f7;
+    --color-violeta-suave: #f3e8ff;
+  
+    /* --- Roles ----------------------------------------------------------- */
+    --color-rol-admin: #1f2937;
+    --color-rol-gestor: #a855f7;
+  
+    /* --- Formularios ----------------------------------------------------- */
+    --color-input-borde: #d9dde4;
+    --color-input-borde-activo: var(--color-primario);
+    --color-input-foco: rgba(59, 130, 246, 0.18);
+  
+    /* --- Geometría ------------------------------------------------------- */
+    --radio-sm: 6px;
+    --radio-md: 8px;
+    --radio-lg: 12px;
+    --radio-full: 999px;
+    --sombra-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+    --sombra-md: 0 4px 12px rgba(16, 24, 40, 0.08);
+    --sombra-lg: 0 12px 32px rgba(16, 24, 40, 0.12);
+  
+    --ancho-contenido: 1180px;
+    --transicion: 160ms ease;
+  }
+  
+  /* --- Tema oscuro (H-33) ---------------------------------------------- */
+  :root[data-tema='oscuro'] {
+    --color-fondo: #0f1319;
+    --color-superficie: #171c24;
+    --color-superficie-alterna: #1e242e;
+    --color-borde: #2a313c;
+    --color-borde-fuerte: #3a4250;
+    --color-texto: #e8ecf2;
+    --color-texto-suave: #9aa4b2;
+    --color-texto-tenue: #6b7686;
+  
+    --color-primario: #60a5fa;
+    --color-primario-fuerte: #3b82f6;
+    --color-primario-suave: #16243a;
+    --color-primario-contraste: #0b1220;
+  
+    --color-exito: #4ade80;
+    --color-exito-oscuro: #22c55e;
+    --color-exito-suave: #14301f;
+    --color-aviso: #fbbf24;
+    --color-aviso-oscuro: #f59e0b;
+    --color-aviso-suave: #33240a;
+    --color-peligro: #f87171;
+    --color-peligro-oscuro: #ef4444;
+    --color-peligro-suave: #3a1717;
+    --color-violeta: #c084fc;
+    --color-violeta-suave: #2b1d3d;
+  
+    --color-rol-admin: #4b5563;
+    --color-rol-gestor: #a855f7;
+  
+    --color-input-borde: #333b47;
+    --color-input-borde-activo: var(--color-primario);
+    --color-input-foco: rgba(96, 165, 250, 0.22);
+  
+    --sombra-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --sombra-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+    --sombra-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
+  }
+  
+  /* ==========================================================================
+     Base
+     ========================================================================== */
+  
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  
+  html,
+  body {
+    height: 100%;
+  }
+  
+  body {
+    margin: 0;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font-family:
+      'Inter',
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      'Helvetica Neue',
+      Arial,
+      sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  
+  p {
+    margin: 0;
+  }
+  
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+  
+  a {
+    color: var(--color-primario-fuerte);
+  }
+  
+  /* --- Accesibilidad: foco visible en todos los elementos interactivos ---- */
+  :focus-visible {
+    outline: 2px solid var(--color-primario);
+    outline-offset: 2px;
+    border-radius: var(--radio-sm);
+  }
+  
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  
+  /* ==========================================================================
+     Componentes compartidos
+     ========================================================================== */
+  
+  /* --- Botones ------------------------------------------------------------ */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: var(--radio-sm);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+      background-color var(--transicion),
+      border-color var(--transicion),
+      color var(--transicion),
+      box-shadow var(--transicion);
+  }
+  
+  .btn--primario {
+    background: var(--color-primario);
+    color: var(--color-primario-contraste);
+    box-shadow: var(--sombra-sm);
+  }
+  
+  .btn--primario:hover:not(:disabled) {
+    background: var(--color-primario-fuerte);
+  }
+  
+  .btn--secundario {
+    background: var(--color-superficie);
+    border-color: var(--color-primario);
+    color: var(--color-primario-fuerte);
+  }
+  
+  .btn--secundario:hover:not(:disabled) {
+    background: var(--color-primario-suave);
+  }
+  
+  .btn--neutro {
+    background: var(--color-superficie);
+    border-color: var(--color-borde-fuerte);
+    color: var(--color-texto-suave);
+  }
+  
+  .btn--neutro:hover:not(:disabled) {
+    background: var(--color-superficie-alterna);
+    color: var(--color-texto);
+  }
+  
+  .btn--peligro {
+    background: transparent;
+    border-color: var(--color-peligro);
+    color: var(--color-peligro-oscuro);
+  }
+  
+  .btn--peligro:hover:not(:disabled) {
+    background: var(--color-peligro-suave);
+  }
+  
+  .btn--pequeno {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  
+  .btn--bloque {
+    width: 100%;
+  }
+  
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  
+  /* --- Tarjetas ----------------------------------------------------------- */
+  .tarjeta {
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-md);
+    box-shadow: var(--sombra-sm);
+  }
+  
+  /* --- Insignia de estado ------------------------------------------------- */
+  .insignia {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: var(--radio-full);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  
+  .insignia--abierta {
+    background: var(--color-exito-suave);
+    color: var(--color-exito-oscuro);
+  }
+  
+  .insignia--en-proceso {
+    background: var(--color-aviso-suave);
+    color: var(--color-aviso-oscuro);
+  }
+  
+  .insignia--cerrada {
+    background: var(--color-peligro-suave);
+    color: var(--color-peligro-oscuro);
+  }
+  
+  /* --- Punto de color de estado ------------------------------------------ */
+  .punto-estado {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radio-full);
+    flex: 0 0 auto;
+  }
+  
+  .punto-estado--abierta {
+    background: var(--color-exito);
+  }
+  
+  .punto-estado--en-proceso {
+    background: var(--color-aviso);
+  }
+  
+  .punto-estado--cerrada {
+    background: var(--color-peligro);
+  }
+  
+  /* --- Etiqueta informational (p. ej. «Nuevo mensaje») -------------------- */
+  .etiqueta-nuevo {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: var(--radio-full);
+    background: var(--color-primario);
+    color: var(--color-primario-contraste);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  
+  /* --- Campos de formulario ---------------------------------------------- */
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .campo__etiqueta {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-texto);
+  }
+  
+  .campo__control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--color-input-borde);
+    border-radius: var(--radio-sm);
+    background: var(--color-superficie);
+    color: var(--color-texto);
+    font: inherit;
+    font-size: 14px;
+    transition:
+      border-color var(--transicion),
+      box-shadow var(--transicion);
+  }
+  
+  .campo__control::placeholder {
+    color: var(--color-texto-tenue);
+  }
+  
+  .campo__control:focus {
+    outline: none;
+    border-color: var(--color-input-borde-activo);
+    box-shadow: 0 0 0 3px var(--color-input-foco);
+  }
+  
+  .campo__control--error {
+    border-color: var(--color-peligro);
+  }
+  
+  .campo__control--error:focus {
+    border-color: var(--color-peligro);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
+  }
+  
+  /* --- Alerta de error ---------------------------------------------------- */
+  .alerta {
+    display: flex;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--color-peligro);
+    border-radius: var(--radio-sm);
+    background: var(--color-peligro-suave);
+    color: var(--color-peligro-oscuro);
+    font-size: 13px;
+  }
+  
+  .alerta--aviso {
+    border-color: var(--color-aviso);
+    background: var(--color-aviso-suave);
+    color: var(--color-aviso-oscuro);
+  }
+  
+  .alerta--exito {
+    border-color: var(--color-exito);
+    background: var(--color-exito-suave);
+    color: var(--color-exito-oscuro);
+  }
+  
+  .alerta__icono {
+    flex: 0 0 auto;
+    font-weight: 700;
+  }
+  
+  /* --- Contenedor --------------------------------------------------------- */
+  .contenedor {
+    width: 100%;
+    max-width: var(--ancho-contenido);
+    margin: 0 auto;
+    padding: 24px 20px 56px;
+  }
+  
+  /* --- Carga -------------------------------------------------------------- */
+  .cargando {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 40px;
+    color: var(--color-texto-suave);
+    font-size: 14px;
+  }
+  
+  .cargando::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--color-borde-fuerte);
+    border-top-color: var(--color-primario);
+    border-radius: var(--radio-full);
+    animation: girar 700ms linear infinite;
+  }
+  
+  @keyframes girar {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  

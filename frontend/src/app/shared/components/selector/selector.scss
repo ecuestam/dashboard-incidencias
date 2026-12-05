@@ -1,0 +1,124 @@
+.selector {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .selector__disparador {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 12px;
+    min-width: 150px;
+    border: 1px solid var(--color-input-borde);
+    border-radius: var(--radio-sm);
+    background: var(--color-superficie);
+    color: var(--color-texto);
+    font-size: 13px;
+    text-align: left;
+    transition:
+      border-color var(--transicion),
+      background-color var(--transicion),
+      color var(--transicion);
+  }
+  
+  .selector__disparador:hover {
+    border-color: var(--color-borde-fuerte);
+  }
+  
+  /* Criterio activo: se resalta con el color de acento del prototipo. */
+  .selector__disparador--activo {
+    background: var(--color-violeta-suave);
+    border-color: var(--color-violeta);
+    color: var(--color-violeta);
+  }
+  
+  .selector__etiqueta {
+    color: var(--color-texto-suave);
+  }
+  
+  .selector__disparador--activo .selector__etiqueta {
+    color: inherit;
+    opacity: 0.8;
+  }
+  
+  .selector__valor {
+    font-weight: 600;
+  }
+  
+  .selector__flecha {
+    margin-left: auto;
+    font-size: 10px;
+    color: var(--color-texto-suave);
+  }
+  
+  .selector__disparador--activo .selector__flecha {
+    color: inherit;
+  }
+  
+  .selector__menu {
+    position: absolute;
+    z-index: 40;
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: 220px;
+    padding: 6px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-md);
+    background: var(--color-superficie);
+    box-shadow: var(--sombra-lg);
+    animation: aparecer-menu 120ms ease;
+  }
+  
+  @keyframes aparecer-menu {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .selector__opcion {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: var(--radio-sm);
+    background: transparent;
+    color: var(--color-texto);
+    font-size: 13px;
+    text-align: left;
+  }
+  
+  .selector__opcion:hover {
+    background: var(--color-superficie-alterna);
+  }
+  
+  .selector__opcion--seleccionada {
+    background: var(--color-peligro-suave);
+    color: var(--color-peligro-oscuro);
+    font-weight: 600;
+  }
+  
+  .selector__opcion-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    flex: 1;
+  }
+  
+  .selector__opcion-descripcion {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--color-texto-suave);
+  }
+  
+  .selector__check {
+    font-size: 13px;
+    font-weight: 700;
+  }
+  
