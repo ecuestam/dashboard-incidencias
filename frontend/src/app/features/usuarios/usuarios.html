@@ -1,0 +1,101 @@
+<div class="contenedor">
+    <header class="pagina__cabecera">
+      <div>
+        <h1 class="pagina__titulo">Gestión de Usuarios</h1>
+        <p class="pagina__subtitulo">
+          Alta de usuarios del cuadro de mando y control de sus permisos.
+        </p>
+      </div>
+      <div class="pagina__acciones">
+        <button type="button" class="btn btn--neutro" (click)="auth.logout()">Cerrar sesión</button>
+        <button type="button" class="btn btn--primario" (click)="mostrandoFormulario.set(!mostrandoFormulario())">
+          {{ mostrandoFormulario() ? 'Cancelar' : '+ Nuevo usuario' }}
+        </button>
+      </div>
+    </header>
+  
+    @if (error()) {
+      <div class="alerta" role="alert">
+        <span class="alerta__icono" aria-hidden="true">⚠</span><span>{{ error() }}</span>
+      </div>
+    }
+    @if (aviso()) {
+      <div class="alerta alerta--exito" role="status">
+        <span class="alerta__icono" aria-hidden="true">✓</span><span>{{ aviso() }}</span>
+      </div>
+    }
+  
+    @if (mostrandoFormulario()) {
+      <section class="tarjeta formulario">
+        <h2 class="formulario__titulo">Nuevo usuario</h2>
+        <div class="formulario__campos">
+          <div class="campo">
+            <label class="campo__etiqueta" for="nombre">Nombre</label>
+            <input id="nombre" class="campo__control" [(ngModel)]="nuevoNombre" />
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="correo">Correo electrónico</label>
+            <input id="correo" type="email" class="campo__control" [(ngModel)]="nuevoCorreo" />
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="rol">Rol</label>
+            <select id="rol" class="campo__control" [(ngModel)]="nuevoRol">
+              <option value="GESTOR">Gestor</option>
+              <option value="ADMINISTRADOR">Administrador</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="password">Contraseña</label>
+            <input id="password" type="password" class="campo__control" [(ngModel)]="nuevoPassword" />
+          </div>
+        </div>
+        <button type="button" class="btn btn--primario" (click)="crear()">Crear usuario</button>
+      </section>
+    }
+  
+    @if (cargando()) {
+      <div class="cargando">Cargando usuarios…</div>
+    } @else {
+      <div class="tarjeta tabla-envoltorio">
+        <table class="tabla">
+          <caption class="sr-only">Listado de usuarios del sistema</caption>
+          <thead>
+            <tr>
+              <th scope="col">Nombre</th>
+              <th scope="col">Correo</th>
+              <th scope="col">Rol</th>
+              <th scope="col">Estado</th>
+              <th scope="col"><span class="sr-only">Acciones</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (usuario of usuarios(); track usuario.id) {
+              <tr>
+                <td>{{ usuario.nombre }}</td>
+                <td>{{ usuario.correo }}</td>
+                <td>
+                  <span class="insignia" [class.insignia--en-proceso]="usuario.rol === 'GESTOR'">
+                    {{ usuario.rol === 'ADMINISTRADOR' ? 'Administrador' : 'Gestor' }}
+                  </span>
+                </td>
+                <td>
+                  <span [class.estado-activo]="usuario.activo === 1">
+                    {{ usuario.activo === 1 ? 'Activo' : 'Inactivo' }}
+                  </span>
+                </td>
+                <td class="tabla__acciones">
+                  <button type="button" class="btn btn--neutro btn--pequeno" (click)="alternarActivo(usuario)">
+                    {{ usuario.activo === 1 ? 'Desactivar' : 'Activar' }}
+                  </button>
+                  <button type="button" class="btn btn--peligro btn--pequeno" (click)="eliminar(usuario)">
+                    Eliminar
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+  

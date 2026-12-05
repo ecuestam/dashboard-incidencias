@@ -1,0 +1,76 @@
+<div class="contenedor">
+    <div class="pagina__barra">
+      <button type="button" class="btn btn--neutro" (click)="volver()">← Volver al Inicio</button>
+      <div class="pagina__acciones">
+        <button type="button" class="btn btn--neutro" (click)="auth.logout()">Cerrar sesión</button>
+        <button type="button" class="btn btn--secundario" (click)="alternarPendientes()">
+          {{ soloPendientes() ? 'Ver todos' : 'Ver sólo pendientes' }}
+        </button>
+      </div>
+    </div>
+  
+    <header class="pagina__cabecera">
+      <div>
+        <h1 class="pagina__titulo">Bandeja de correos erróneos</h1>
+        <p class="pagina__subtitulo">
+          Correos que el sistema no ha podido clasificar y que quedan aislados para su revisión
+          manual.
+        </p>
+      </div>
+    </header>
+  
+    @if (error()) {
+      <div class="alerta" role="alert">
+        <span class="alerta__icono" aria-hidden="true">⚠</span><span>{{ error() }}</span>
+      </div>
+    }
+    @if (aviso()) {
+      <div class="alerta alerta--exito" role="status">
+        <span class="alerta__icono" aria-hidden="true">✓</span><span>{{ aviso() }}</span>
+      </div>
+    }
+  
+    @if (cargando()) {
+      <div class="cargando">Cargando mensajes…</div>
+    } @else if (mensajes().length === 0) {
+      <div class="vacio tarjeta">
+        <p class="vacio__titulo">No hay mensajes erróneos</p>
+        <p class="vacio__texto">Todos los correos recibidos se han clasificado correctamente.</p>
+      </div>
+    } @else {
+      @for (mensaje of mensajes(); track mensaje.id) {
+        <article class="tarjeta erroneo">
+          <header class="erroneo__cabecera">
+            <div>
+              <strong class="erroneo__remitente">{{ mensaje.remitente_email ?? 'Remitente desconocido' }}</strong>
+              <span class="erroneo__fecha">{{ mensaje.fecha_recepcion | fechaCorta }}</span>
+            </div>
+            <span class="erroneo__estado" [class.erroneo__estado--revisado]="mensaje.revisado === 1">
+              {{ mensaje.revisado === 1 ? 'Revisado' : 'Pendiente de revisión' }}
+            </span>
+          </header>
+  
+          <p class="erroneo__motivo"><strong>Motivo:</strong> {{ mensaje.motivo_error }}</p>
+  
+          @if (mensaje.asunto) {
+            <p class="erroneo__asunto"><strong>Asunto:</strong> {{ mensaje.asunto }}</p>
+          }
+  
+          <pre class="erroneo__cuerpo">{{ mensaje.cuerpo_crudo }}</pre>
+  
+          <footer class="erroneo__acciones">
+            <button type="button" class="btn btn--secundario btn--pequeno" (click)="reintentar(mensaje)">
+              Reintentar procesado
+            </button>
+            <button type="button" class="btn btn--neutro btn--pequeno" (click)="revisar(mensaje)">
+              Marcar revisado
+            </button>
+            <button type="button" class="btn btn--peligro btn--pequeno" (click)="eliminar(mensaje)">
+              Descartar
+            </button>
+          </footer>
+        </article>
+      }
+    }
+  </div>
+  
