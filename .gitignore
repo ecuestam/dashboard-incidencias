@@ -1,16 +1,46 @@
+# Dependencias
 node_modules/
+.pnpm-store/
+
+# Compilación
 dist/
+build/
 .angular/
+out-tsc/
+
+# Datos y persistencia
 data/
 *.db
 *.db-shm
 *.db-wal
+backend-data/
+
+# Entornos virtuales de Python
 .venv/
+venv/
 __pycache__/
+*.py[cod]
 .pytest_cache/
-coverage/
+
+# Entorno
 .env
 .env.*
 !.env.example
+
+# Herramientas
+coverage/
+.idea/
+.vscode/*
+!.vscode/extensions.json
 .DS_Store
+Thumbs.db
+
+# Ficheros temporales del navegador de pruebas
 .playwright-mcp/
+
+# Lockfiles de npm
+package-lock.json
+
+# Colecciones y entornos de Postman
+.postman/
+postman/
