@@ -138,6 +138,13 @@
             <div class="mensaje__ia">
               <p class="mensaje__ia-etiqueta">✦ Resumen generado por IA</p>
               <p class="mensaje__ia-texto">{{ mensaje.resumen_ia }}</p>
+              @if (mensaje.puntos_clave_ia?.length) {
+                <ul class="mensaje__ia-puntos">
+                  @for (punto of mensaje.puntos_clave_ia; track punto) {
+                    <li>{{ punto }}</li>
+                  }
+                </ul>
+              }
             </div>
           }
   

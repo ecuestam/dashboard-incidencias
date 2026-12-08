@@ -164,6 +164,14 @@
     letter-spacing: 0.04em;
     color: var(--color-primario-fuerte);
   }
+
+  .mensaje__ia-puntos {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--color-texto-suave);
+}
   
   .mensaje__ia-texto {
     margin-top: 6px;
