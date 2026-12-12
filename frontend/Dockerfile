@@ -1,5 +1,5 @@
 # =============================================================================
-# Frontend — Cuadro de mando de incidencias (TFG)
+# Frontend — Cuadro de mando de incidencias
 #
 # Construcción en dos etapas:
 #   · builder  -> compila la SPA de Angular
