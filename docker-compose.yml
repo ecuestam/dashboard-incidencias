@@ -1,0 +1,133 @@
+# =============================================================================
+# Cuadro de mando de incidencias a partir de flujos de correo electrónico
+# TFG — Enrique Cuesta Martín (UOC, Grado de Ingeniería Informática)
+#
+# Orquestación de los tres componentes del sistema:
+#
+#   frontend  → nginx + SPA de Angular          (http://localhost:8080)
+#   backend   → API REST Express + SQLite        (http://localhost:3000)
+#   modulo_ia → Ollama + gemma2:2b + FastAPI     (http://localhost:8000)
+#
+# `docker compose up --build` levanta el sistema completo y deja el cuadro
+# de mando operativo con el corpus de correos simulados ya cargado.
+# =============================================================================
+
+name: tfg-cuadro-mando-incidencias
+
+services:
+  # ---------------------------------------------------------------------------
+  # Módulo de IA: Ollama con el modelo gemma2:2b y una fachada HTTP mínima.
+  # ---------------------------------------------------------------------------
+  modulo_ia:
+    build:
+      context: ./modulo_ia
+      dockerfile: Dockerfile
+    image: tfg-modulo-ia:1.0.0
+    container_name: tfg-modulo-ia
+    restart: unless-stopped
+    environment:
+      MODELO: ${MODULO_IA_MODELO:-gemma2:2b}
+      OLLAMA_HOST: http://127.0.0.1:11434
+      OLLAMA_TIMEOUT_S: ${MODULO_IA_TIMEOUT_S:-120}
+      MAX_CARACTERES: ${IA_MAX_CARACTERES:-4000}
+      API_HOST: 0.0.0.0
+      API_PORT: 8000
+      OLLAMA_MODELS: /opt/ollama/models
+    volumes:
+      # Los modelos se montan además en un volumen con nombre para poder
+      # reaprovechar la descarga entre reconstrucciones de la imagen.
+      - ollama-models:/opt/ollama/models
+    ports:
+      - '${MODULO_IA_PUERTO:-8000}:8000'
+    healthcheck:
+      test: ['CMD', 'curl', '-fsS', 'http://127.0.0.1:8000/health']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 90s
+    deploy:
+      resources:
+        limits:
+          memory: ${MODULO_IA_MEMORIA:-4g}
+
+  # ---------------------------------------------------------------------------
+  # Backend: Node.js + Express + TypeScript + SQLite.
+  # ---------------------------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: tfg-backend:1.0.0
+    container_name: tfg-backend
+    restart: unless-stopped
+    depends_on:
+      modulo_ia:
+        # El backend espera a que el modulo de IA este operativo para
+        # generar los resumenes en la carga inicial. Si el modulo no
+        # arranca, el backend continua en modo degradado.
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOST: 0.0.0.0
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      DB_PATH: /app/data/tfg.db
+      TZ: ${TZ:-Europe/Madrid}
+      JWT_SECRET: ${JWT_SECRET:-cambia-este-secreto-en-produccion-por-favor}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-8h}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://localhost:4200}
+      INGESTA_API_KEY: ${INGESTA_API_KEY:-}
+      MAIL_PROVIDER: ${MAIL_PROVIDER:-mock}
+      MAIL_MOCK_FIXTURES: /app/src/mocks/emails/credenciales.json
+      IA_ENABLED: ${IA_ENABLED:-true}
+      MODULO_IA_URL: http://modulo_ia:8000
+      MODULO_IA_TIMEOUT_MS: ${MODULO_IA_TIMEOUT_MS:-120000}
+      MODULO_IA_MODELO: ${MODULO_IA_MODELO:-gemma2:2b}
+      IA_MAX_CARACTERES: ${IA_MAX_CARACTERES:-4000}
+    volumes:
+      - backend-data:/app/data
+    ports:
+      - '${BACKEND_PUERTO:-3000}:3000'
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3000/api/salud').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      # El entrypoint resume los 33 correos del corpus antes de abrir el
+      # puerto. En CPU cada llamada a gemma2:2b tarda unos 15-40 s, así que
+      # el primer arranque puede superar los diez minutos. Durante este
+      # periodo los fallos no cuentan: si se agota, Compose ve el backend
+      # unhealthy y cancela el frontend al instante.
+      start_period: 1200s
+
+  # ---------------------------------------------------------------------------
+  # Frontend: nginx sirviendo la SPA de Angular y haciendo de proxy inverso.
+  # ---------------------------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: tfg-frontend:1.0.0
+    container_name: tfg-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - '${FRONTEND_PUERTO:-8080}:80'
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1/']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  backend-data:
+  ollama-models:
