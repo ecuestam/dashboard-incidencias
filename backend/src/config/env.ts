@@ -89,7 +89,7 @@ export function getConfig(): AppConfig {
     ingestaApiKey: process.env['INGESTA_API_KEY']?.trim() || null,
     mailProvider: (process.env['MAIL_PROVIDER'] as MailProviderName | undefined) ?? 'mock',
     mailMockFixtures: resolve(
-      process.env['MAIL_MOCK_FIXTURES'] ?? './src/mocks/emails/credenciales.json',
+      process.env['MAIL_MOCK_FIXTURES'] ?? './src/mocks/emails/correos.json',
     ),
     gmail: {
       clientId: process.env['GMAIL_CLIENT_ID'] ?? '',

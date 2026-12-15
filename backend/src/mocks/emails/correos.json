@@ -1,6 +1,6 @@
 {
   "descripcion": "Corpus de correos simulados de una plataforma de ticketing. Cada entrada representa una notificación enviada por la plataforma a la bandeja de la cuenta corporativa. Los mensajes de un mismo ticket comparten identificador y aparecen en orden cronológico, de forma que el último mensaje refleja el estado actual de la incidencia.",
-  "credenciales": [
+  "correos": [
     {
       "remitente_email": "cliente@empresa.com",
       "remitente_nombre": "Cliente Externo",

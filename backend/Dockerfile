@@ -28,7 +28,7 @@ ENV NODE_ENV=production \
     PORT=3000 \
     HOST=0.0.0.0 \
     DB_PATH=/app/data/tfg.db \
-    MAIL_MOCK_FIXTURES=/app/src/mocks/emails/credenciales.json
+    MAIL_MOCK_FIXTURES=/app/src/mocks/emails/correos.json
 
 WORKDIR /app
 
