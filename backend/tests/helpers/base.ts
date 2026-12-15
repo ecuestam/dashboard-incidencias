@@ -8,7 +8,7 @@ import { resolve } from 'node:path';
 
 /** Utilidades compartidas por la batería de tests del backend. */
 
-export const RUTA_FIXTURES = resolve('src/mocks/emails/credenciales.json');
+export const RUTA_FIXTURES = resolve('src/mocks/emails/correos.json');
 
 /** Base de datos en memoria con el esquema y los datos iniciales aplicados. */
 export function crearDbPruebas(): Db {

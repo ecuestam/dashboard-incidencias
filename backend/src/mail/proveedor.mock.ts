@@ -32,20 +32,20 @@ export class ProveedorMock implements ProveedorCorreo {
     const contenido = await readFile(this.ruta, 'utf8');
     const datos = JSON.parse(contenido) as unknown;
 
-    const credenciales = Array.isArray(datos)
+    const correos = Array.isArray(datos)
       ? datos
-      : ((datos as { credenciales?: unknown }).credenciales ?? []);
+      : ((datos as { correos?: unknown }).correos ?? []);
 
-    if (!Array.isArray(credenciales)) {
-      logger.warn('El fichero de credenciales mock no contiene un array de correos', {
+    if (!Array.isArray(correos)) {
+      logger.warn('El fichero de correos mock no contiene un array de correos', {
         ruta: this.ruta,
       });
       return [];
     }
 
-    const correos = credenciales as CorreoEntrada[];
+    const lista_correos = correos as CorreoEntrada[];
 
-    let resultado = correos;
+    let resultado = lista_correos;
     if (opciones.desde) {
       const limite = normalizarFecha(opciones.desde);
       resultado = resultado.filter((correo) => {

@@ -71,8 +71,8 @@ describe('API de tickets y filtros multicriterio', () => {
       id: number;
     };
     const actualizar = db.prepare('UPDATE tickets SET estado_id = ? WHERE id = ?');
-    actualizar.run(enProceso.id, tickets[0]!.id);
-    actualizar.run(pendiente.id, tickets[1]!.id);
+    actualizar.run(enProceso.id, tickets[0].id);
+    actualizar.run(pendiente.id, tickets[1].id);
 
     const respuesta = await request(app)
       .get('/api/tickets?grupo=EN_PROCESO&tamano=200')
@@ -99,8 +99,8 @@ describe('API de tickets y filtros multicriterio', () => {
       id: number;
     };
     const actualizar = db.prepare('UPDATE tickets SET estado_id = ? WHERE id = ?');
-    actualizar.run(resuelto.id, tickets[0]!.id);
-    actualizar.run(cerrado.id, tickets[1]!.id);
+    actualizar.run(resuelto.id, tickets[0].id);
+    actualizar.run(cerrado.id, tickets[1].id);
 
     const respuesta = await request(app)
       .get('/api/tickets?grupo=CERRADO&tamano=200')
@@ -203,6 +203,7 @@ describe('API de tickets y filtros multicriterio', () => {
     const ticket = listado.body.tickets.find(
       (t: { identificador_ticket: string }) => t.identificador_ticket === 'INC-1042',
     );
+    expect(ticket).toBeDefined();
 
     const detalle = await request(app)
       .get('/api/tickets/1042')
@@ -220,6 +221,7 @@ describe('API de tickets y filtros multicriterio', () => {
     const ticket = listado.body.tickets.find(
       (t: { identificador_ticket: string }) => t.identificador_ticket === 'INC-1042',
     );
+    expect(ticket).toBeDefined();
 
     const detalle = await request(app)
       .get('/api/tickets/1042')
