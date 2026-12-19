@@ -40,6 +40,7 @@ imagen, por lo que los arranques posteriores son inmediatos y no requieren red.
 ### Órdenes habituales
 
 ```bash
+docker compose up -d                # arranca de nuevo, sin reconstruir
 docker compose logs -f backend      # registro del backend
 docker compose logs -f modulo_ia    # registro de Ollama y de la API de IA
 docker compose down                 # detener (conserva los datos)
