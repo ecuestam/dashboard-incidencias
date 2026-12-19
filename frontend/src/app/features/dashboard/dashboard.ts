@@ -18,6 +18,7 @@ import { AuthService } from '../../core/services/auth.service';
 import { TemaService } from '../../core/services/tema.service';
 import { SelectorComponent, type OpcionSelector } from '../../shared/components/selector/selector';
 import { numeroDeTicket } from '../../core/utils/numero-ticket';
+import { descargarBlob, nombreDesdeCabecera } from '../../core/utils/descarga';
 import { TiempoRelativoPipe } from '../../shared/pipes/tiempo-relativo.pipe';
 
 const GRUPOS_FILTRO: ReadonlySet<string> = new Set(['ABIERTO', 'EN_PROCESO', 'CERRADO']);
@@ -315,13 +316,18 @@ export class DashboardComponent {
 
   /** Descarga el listado filtrado en CSV (H-35). */
   exportarCsv(): void {
-    const url = this.api.urlExportacionCsv(this.filtros());
-    const enlace = document.createElement('a');
-    enlace.href = url;
-    enlace.download = '';
-    document.body.appendChild(enlace);
-    enlace.click();
-    document.body.removeChild(enlace);
+    this.api.exportarCsv(this.filtros()).subscribe({
+      next: (respuesta) => {
+        const blob = respuesta.body;
+        if (!blob) {
+          this.errorCarga.set('No se ha podido exportar el listado.');
+          return;
+        }
+        const nombre = nombreDesdeCabecera(respuesta.headers.get('Content-Disposition'));
+        descargarBlob(blob, nombre);
+      },
+      error: () => this.errorCarga.set('No se ha podido exportar el listado.'),
+    });
   }
 
   irPagina(pagina: number): void {
