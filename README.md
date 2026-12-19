@@ -65,16 +65,18 @@ dashboard-incidencias/
 │   │   ├── services/          lógica de negocio
 │   │   └── utils/             fechas, texto, CSV, registro
 │   ├── tests/                 86 pruebas (Vitest + Supertest)
-│   └── Dockerfile
+│   └── Dockerfile             imagen en dos etapas: compila TypeScript y ejecuta la API
 │
 ├── frontend/                  SPA · Angular 22 + TypeScript (Signals, zoneless)
 │   ├── src/app/
 │   │   ├── core/              modelos, servicios, guardas, interceptor
 │   │   ├── features/          login, dashboard, detalle, usuarios, errores
 │   │   ├── shared/            selector desplegable, pipes, componentes comunes
-│   │   └── app.config.ts / app.routes.ts
+│   │   ├── app.ts             componente raíz: proyecta el enrutador
+│   │   ├── app.config.ts      proveedores de Angular: enrutador, HTTP, interceptor, zoneless
+│   │   └── app.routes.ts      rutas de la SPA y guardas de sesión y de rol
 │   ├── nginx.conf             servidor estático + proxy inverso hacia /api y /ia
-│   └── Dockerfile
+│   └── Dockerfile             imagen en dos etapas: compila la SPA y la sirve con nginx
 │
 ├── modulo_ia/                 Módulo de IA · Ollama + gemma2:2b + FastAPI
 │   ├── app/
@@ -84,10 +86,10 @@ dashboard-incidencias/
 │   │   └── config.py          configuración del módulo de IA, leída de variables de entorno
 │   ├── tests/                 9 pruebas (Pytest)
 │   ├── entrypoint.sh          arranque de Ollama y de la API
-│   └── Dockerfile
+│   └── Dockerfile             imagen autocontenida: Ollama, gemma2:2b y la API FastAPI
 │
-├── docker-compose.yml
-└── .env.example
+├── docker-compose.yml         orquestación de frontend, backend y módulo de IA
+└── .env.example               plantilla de variables de entorno para Docker Compose
 ```
 
 ---
