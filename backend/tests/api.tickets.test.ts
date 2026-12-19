@@ -282,6 +282,14 @@ describe('API de tickets y filtros multicriterio', () => {
     expect(lineas[0]).toContain('Proyecto');
   });
 
+  it('rechaza la exportación CSV sin token de sesión', async () => {
+    const respuesta = await request(app).get('/api/tickets/export.csv');
+
+    expect(respuesta.status).toBe(401);
+    expect(respuesta.body.error).toBe('NO_AUTENTICADO');
+    expect(respuesta.headers['content-type']).toContain('application/json');
+  });
+
   it('expone las estadísticas globales de los contadores (H-13)', async () => {
     const respuesta = await request(app).get('/api/catalogos/estadisticas').set('Authorization', admin);
 
