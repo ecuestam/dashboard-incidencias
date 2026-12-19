@@ -1,4 +1,4 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpParams, type HttpResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import type { Observable } from 'rxjs';
 import type {
@@ -69,9 +69,17 @@ export class ApiService {
     return this.http.post(`${this.base}/tickets/${numero}/resumir`, {});
   }
 
-  /** URL del CSV con los filtros aplicados (H-35). */
-  urlExportacionCsv(filtros: Filtros): string {
-    return `${this.base}/tickets/export.csv?${this.parametrosFiltro(filtros).toString()}`;
+  /**
+   * Descarga el CSV del listado filtrado (H-35).
+   * Se pide como blob para que el interceptor adjunte el token de sesión;
+   * un enlace directo a esta URL viajaría sin `Authorization`.
+   */
+  exportarCsv(filtros: Filtros): Observable<HttpResponse<Blob>> {
+    return this.http.get(`${this.base}/tickets/export.csv`, {
+      params: this.parametrosFiltro(filtros),
+      responseType: 'blob',
+      observe: 'response',
+    });
   }
 
   // --- Bandeja de errores -------------------------------------------------
