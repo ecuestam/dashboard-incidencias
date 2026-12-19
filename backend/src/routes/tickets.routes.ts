@@ -35,7 +35,7 @@ import { ahora } from '../utils/fecha.js';
  * subrogada. Así `/api/tickets/1047` abre INC-1047 o REQ-1047, el que exista.
  */
 function ticketPorNumero(db: Db, parametro: unknown): TicketDetallado {
-  const texto = Array.isArray(parametro) ? parametro[0] : parametro;
+  const texto: unknown = Array.isArray(parametro) ? parametro[0] : parametro;
   if (typeof texto !== 'string' || !/^\d+$/.test(texto)) {
     throw new ErrorHttp('NO_ENCONTRADO', 'El ticket solicitado no existe.', 404);
   }
