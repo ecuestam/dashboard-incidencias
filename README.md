@@ -18,7 +18,7 @@ docker compose ps        # los tres servicios deben estar «healthy»
 
 | Servicio | URL |
 |----------|-----|
-| **Frontend** (cuadro de mando) | http://localhost:8080 |
+| **Frontend** (cuadro de mando) | http://localhost:8081 |
 | **Backend** (API REST) | http://localhost:3000/api |
 | **Módulo de IA** (Ollama + gemma2:2b) | http://localhost:8000/docs |
 

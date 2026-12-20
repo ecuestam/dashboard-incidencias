@@ -4,7 +4,7 @@
 #
 # Orquestación de los tres componentes del sistema:
 #
-#   frontend  → nginx + SPA de Angular          (http://localhost:8080)
+#   frontend  → nginx + SPA de Angular          (http://localhost:8081)
 #   backend   → API REST Express + SQLite        (http://localhost:3000)
 #   modulo_ia → Ollama + gemma2:2b + FastAPI     (http://localhost:8000)
 #
@@ -75,7 +75,7 @@ services:
       TZ: ${TZ:-Europe/Madrid}
       JWT_SECRET: ${JWT_SECRET:-cambia-este-secreto-en-produccion}
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-8h}
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://localhost:4200}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8081,http://localhost:4200}
       INGESTA_API_KEY: ${INGESTA_API_KEY:-}
       MAIL_PROVIDER: ${MAIL_PROVIDER:-mock}
       MAIL_MOCK_FIXTURES: /app/src/mocks/emails/correos.json
@@ -120,7 +120,7 @@ services:
       backend:
         condition: service_healthy
     ports:
-      - '${FRONTEND_PUERTO:-8080}:80'
+      - '${FRONTEND_PUERTO:-8081}:80'
     healthcheck:
       test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1/']
       interval: 15s

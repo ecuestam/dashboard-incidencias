@@ -53,7 +53,7 @@ Deben aparecer `tfg-modulo-ia`, `tfg-backend` y `tfg-frontend` como `healthy`. S
 
 ## 4. Probar la aplicación
 
-Abra [http://localhost:8080](http://localhost:8080) e inicie sesión:
+Abra [http://localhost:8081](http://localhost:8081) e inicie sesión:
 
 | Correo | Rol | Contraseña |
 |--------|-----|------------|
@@ -82,6 +82,6 @@ docker compose up --build -d # reconstruye si ha cambiado el código y arranca
 ## 6. Si algo falla
 
 - **Docker no responde:** abra Docker Desktop (o arranque el servicio de Docker en Linux) y espere a que el motor esté en marcha.
-- **Un puerto está ocupado:** libere `8080`, `3000` y `8000`, o detenga una ejecución anterior con `docker compose down`.
+- **Un puerto está ocupado:** libere `8081`, `3000` y `8000`, o detenga una ejecución anterior con `docker compose down`.
 - **El primer arranque tarda:** es normal. Siga el progreso con `docker compose logs -f backend`.
 - **Falla la construcción con `npm ci`:** faltan los ficheros `package-lock.json` del backend o del frontend.

@@ -84,7 +84,7 @@ export function getConfig(): AppConfig {
     timezone: process.env['TZ'] ?? 'Europe/Madrid',
     corsOrigins: list(process.env['CORS_ORIGINS'], [
       'http://localhost:4200',
-      'http://localhost:8080',
+      'http://localhost:8081',
     ]),
     ingestaApiKey: process.env['INGESTA_API_KEY']?.trim() || null,
     mailProvider: (process.env['MAIL_PROVIDER'] as MailProviderName | undefined) ?? 'mock',
