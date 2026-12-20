@@ -6,7 +6,7 @@ La forma más sencilla es usar **Docker**. No hace falta instalar Node.js, Pytho
 
 ## 1. Requisitos
 
-- Equipo de 64 bits, **8 GB de RAM** y **15 GB** de disco libre.
+- Equipo de 64 bits, **~8 GB de RAM** y **~15 GB** de disco libre.
 - Conexión a Internet en la primera ejecución.
 - Navegador web (Chrome, Firefox, Edge o Safari).
 - **Docker** con Compose:

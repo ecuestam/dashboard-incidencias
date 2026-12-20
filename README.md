@@ -9,7 +9,7 @@ Aplicación web que procesa los correos de una cuenta corporativa —notificacio
 
 ## Puesta en marcha
 
-Requisitos: Docker Desktop (o Docker Engine + Compose v2), ~4 GB de RAM y ~8 GB de almacenamiento.
+Requisitos: Docker Desktop (o Docker Engine + Compose v2), ~8 GB de RAM y ~15 GB de almacenamiento.
 
 ```bash
 docker compose up --build -d
@@ -65,7 +65,7 @@ dashboard-incidencias/
 │   │   ├── routes/            endpoints REST
 │   │   ├── services/          lógica de negocio
 │   │   └── utils/             fechas, texto, CSV, registro
-│   ├── tests/                 86 pruebas (Vitest + Supertest)
+│   ├── tests/                 87 pruebas (Vitest + Supertest)
 │   └── Dockerfile             imagen en dos etapas: compila TypeScript y ejecuta la API
 │
 ├── frontend/                  SPA · Angular 22 + TypeScript (Signals, zoneless)
@@ -140,7 +140,7 @@ Todos se combinan entre sí (intersección, H-23).
 ## Pruebas
 
 ```bash
-cd backend    && npm test            # 86 pruebas
+cd backend    && npm test            # 87 pruebas
 cd frontend   && npm test            # 16 pruebas
 cd modulo_ia  && ./.venv/bin/pytest tests -q   # 9 pruebas
 ```
